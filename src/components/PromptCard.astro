@@ -1,0 +1,50 @@
+---
+import type { PromptEntry } from '../types';
+import { formatDate, getCategoryColor } from '../utils';
+
+interface Props {
+  prompt: PromptEntry;
+  featured?: boolean;
+}
+
+const { prompt, featured = false } = Astro.props;
+const { data } = prompt;
+---
+
+<a
+  href={`/prompts/${data.slug}`}
+  class:list={[
+    'group block overflow-hidden rounded-xl bg-background-secondary border border-border transition-all duration-300 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5 hover:-translate-y-1',
+    featured && 'md:col-span-2'
+  ]}
+>
+  <div class:list={['relative', featured ? 'aspect-[21/9]' : 'aspect-[4/3]']}>
+    <img
+      src={data.coverImage}
+      alt={data.title}
+      class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-gradient-overlay" />
+    <div class="absolute top-4 left-4 flex gap-2">
+      <span class:list={[
+        'px-2.5 py-0.5 text-xs font-medium rounded-full',
+        getCategoryColor(data.category)
+      ]}>
+        {data.category}
+      </span>
+    </div>
+  </div>
+  <div class="p-5">
+    <h3 class="text-lg font-semibold text-text-primary mb-2 line-clamp-2 group-hover:text-accent transition-colors">
+      {data.title}
+    </h3>
+    <p class="text-sm text-text-secondary mb-4 line-clamp-2">
+      {data.description}
+    </p>
+    <div class="flex items-center justify-between text-xs text-text-muted">
+      <span>{data.model}</span>
+      <span>{formatDate(data.date)}</span>
+    </div>
+  </div>
+</a>

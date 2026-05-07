@@ -1,0 +1,82 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PromptCard from '@components/PromptCard.astro';
+import AdPlaceholder from '@components/AdPlaceholder.astro';
+import { getCollection } from 'astro:content';
+import { getAllCategories } from '../../utils';
+
+export async function getStaticPaths() {
+  const prompts = await getCollection('prompts');
+  const categories = getAllCategories(prompts);
+
+  return categories.map((category) => ({
+    params: { category: category.slug },
+    props: {
+      category,
+      prompts: prompts.filter(p => p.data.category === category.slug),
+    },
+  }));
+}
+
+const { category, prompts } = Astro.props;
+
+const categoryDescriptions: Record<string, string> = {
+  'portraits': 'Cinematic portrait photography with dramatic lighting',
+  'landscapes': 'Epic landscape compositions and atmospheric scenes',
+  'sci-fi': 'Futuristic and sci-fi visual narratives',
+  'fantasy': 'Magical and fantasy world visuals',
+  'noir': 'Film noir aesthetics and detective vibes',
+  'anime': 'Anime and illustration style visuals',
+};
+---
+
+<BaseLayout
+  title={category.name}
+  description={categoryDescriptions[category.slug] || category.description}
+>
+  <!-- Hero -->
+  <section class="py-24 border-b border-border">
+    <div class="container-custom">
+      <div class="flex items-center gap-4 mb-4">
+        <span class="px-3 py-1 text-sm bg-background-tertiary text-text-secondary rounded-full">
+          {prompts.length} prompts
+        </span>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
+        {category.name}
+      </h1>
+      <p class="text-lg text-text-secondary max-w-2xl">
+        {categoryDescriptions[category.slug] || category.description}
+      </p>
+    </div>
+  </section>
+
+  <!-- Prompts Grid -->
+  <section class="py-16">
+    <div class="container-custom">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <!-- Sidebar -->
+        <aside class="lg:col-span-1">
+          <AdPlaceholder size="skyscraper" class="sticky top-24" />
+        </aside>
+
+        <!-- Main Content -->
+        <div class="lg:col-span-3">
+          {prompts.length > 0 ? (
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {prompts.map((prompt) => (
+                <PromptCard prompt={prompt} />
+              ))}
+            </div>
+          ) : (
+            <div class="text-center py-16">
+              <p class="text-text-muted">
+                No prompts found in this category yet.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import CategoryCard from '@components/CategoryCard.astro';
+import AdSlot from '@components/AdSlot.astro';
+import { getCollection } from 'astro:content';
+import { getAllCategories } from '../../utils';
+
+const prompts = await getCollection('prompts');
+const categories = getAllCategories(prompts);
+const allTags = [...new Set(prompts.flatMap(p => p.data.tags))].sort();
+---
+
+<BaseLayout
+  title="Categories"
+  description="Browse AI cinematic prompts by category. Find the perfect prompt for portraits, landscapes, sci-fi, fantasy, film noir, and anime."
+>
+  <!-- Hero -->
+  <section class="py-24 border-b border-border">
+    <div class="container-custom">
+      <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
+        Categories
+      </h1>
+      <p class="text-lg text-text-secondary max-w-2xl">
+        Explore our collection of cinematic prompts organized by style and genre.
+        Find the perfect prompt for your next creative project.
+      </p>
+    </div>
+  </section>
+
+  <!-- Categories Grid -->
+  <section class="py-16">
+    <div class="container-custom">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <!-- Sidebar -->
+        <aside class="lg:col-span-1 space-y-8">
+          <!-- Ad Placement -->
+          <AdSlot size="skyscraper" />
+
+          <!-- Tags -->
+          <div class="bg-background-secondary border border-border rounded-xl p-6">
+            <h3 class="text-sm font-semibold text-text-primary uppercase tracking-wider mb-4">
+              Popular Tags
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {allTags.map((tag) => (
+                <a
+                  href={`/categories?tag=${tag}`}
+                  class="px-3 py-1 text-xs bg-background-tertiary text-text-secondary rounded-full hover:bg-accent hover:text-white transition-colors"
+                >
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="lg:col-span-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {categories.map((category) => (
+              <CategoryCard category={category} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

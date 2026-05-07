@@ -1,0 +1,177 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PromptCard from '@components/PromptCard.astro';
+import CategoryCard from '@components/CategoryCard.astro';
+import AdSlot from '@components/AdSlot.astro';
+import { getCollection } from 'astro:content';
+import { getAllCategories } from '../utils';
+
+const prompts = await getCollection('prompts');
+const featuredPrompts = prompts.filter(p => p.data.featured).slice(0, 4);
+const recentPrompts = prompts.slice(0, 6);
+const categories = getAllCategories(prompts);
+---
+
+<BaseLayout title="Cinematic Prompts">
+  <!-- Hero Section -->
+  <section class="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
+    <!-- Background Gradient -->
+    <div class="absolute inset-0 bg-gradient-to-b from-background via-background to-background-secondary" />
+    <div class="absolute inset-0 opacity-30">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-[128px] animate-pulse" />
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[128px] animate-pulse" style="animation-delay: 1000ms;" />
+    </div>
+
+    <div class="container-custom relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-background-secondary border border-border">
+        <svg class="h-4 w-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+        <span class="text-sm text-text-secondary">Premium AI Cinematic Prompts</span>
+      </div>
+
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold text-text-primary mb-6 tracking-tight">
+        <span class="text-gradient">Cinematic</span>
+        <br />
+        Visual Stories
+      </h1>
+
+      <p class="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto mb-10 leading-relaxed">
+        A curated archive of premium AI prompts for creating stunning cinematic imagery.
+        From dramatic portraits to epic landscapes.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/categories"
+          class="inline-flex items-center justify-center px-6 py-3 text-base font-medium bg-accent text-white rounded-lg hover:bg-accent-hover transition-colors"
+        >
+          Explore Prompts
+          <svg class="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+        <a
+          href="/about"
+          class="inline-flex items-center justify-center px-6 py-3 text-base font-medium border border-border rounded-lg text-text-primary hover:bg-background-secondary transition-colors"
+        >
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <div class="w-6 h-10 border-2 border-border rounded-full flex justify-center pt-2">
+        <div class="w-1 h-3 bg-accent rounded-full animate-pulse" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Prompts -->
+  {featuredPrompts.length > 0 && (
+    <section class="py-24 bg-background-secondary">
+      <div class="container-custom">
+        <div class="flex items-center justify-between mb-12">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-2">
+              Featured Prompts
+            </h2>
+            <p class="text-text-secondary">
+              Hand-picked cinematic prompts for stunning visuals
+            </p>
+          </div>
+          <a
+            href="/categories"
+            class="hidden md:inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-border rounded-lg text-text-secondary hover:text-accent hover:border-accent transition-colors"
+          >
+            View All
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredPrompts.map((prompt, index) => (
+            <PromptCard prompt={prompt} featured={index === 0} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Ad Placement -->
+  <section class="py-12">
+    <div class="container-custom">
+      <AdSlot size="leaderboard" />
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="py-24">
+    <div class="container-custom">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-2">
+          Browse Categories
+        </h2>
+        <p class="text-text-secondary">
+          Find the perfect prompt for your creative vision
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {categories.map((category) => (
+          <CategoryCard category={category} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Prompts -->
+  <section class="py-24 bg-background-secondary">
+    <div class="container-custom">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-2">
+          Recently Added
+        </h2>
+        <p class="text-text-secondary">
+          Fresh cinematic prompts added to our archive
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {recentPrompts.map((prompt) => (
+          <PromptCard prompt={prompt} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="py-24">
+    <div class="container-custom">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+          Stay in the Loop
+        </h2>
+        <p class="text-text-secondary mb-8">
+          Get notified when new cinematic prompts are added. No spam, just creative inspiration.
+        </p>
+        <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onsubmit="event.preventDefault();">
+          <input
+            type="email"
+            placeholder="your@email.com"
+            class="flex-1 px-4 py-3 bg-background-secondary border border-border rounded-lg text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent"
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 bg-accent text-white font-medium rounded-lg hover:bg-accent-hover transition-colors"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

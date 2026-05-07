@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PromptDetail from '@components/PromptDetail.astro';
+import { getCollection } from 'astro:content';
+import relatedData from '@generated/related.json';
+
+export async function getStaticPaths() {
+  const prompts = await getCollection('prompts');
+  const related = relatedData as Record<string, string[]>;
+
+  return prompts.map((prompt) => ({
+    params: { slug: prompt.slug },
+    props: {
+      prompt,
+      relatedSlugs: related[prompt.slug] || [],
+    },
+  }));
+}
+
+const { prompt, relatedSlugs } = Astro.props;
+const { data } = prompt;
+
+const allPrompts = await getCollection('prompts');
+const relatedPrompts = relatedSlugs
+  .map(slug => allPrompts.find(p => p.slug === slug))
+  .filter(Boolean)
+  .map(p => ({
+    title: p!.data.title,
+    slug: p!.slug,
+    coverImage: p!.data.coverImage,
+    category: p!.data.category,
+  }));
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  image={data.ogImage || data.coverImage}
+  type="article"
+  publishedTime={data.date}
+  tags={data.tags}
+>
+  <PromptDetail prompt={prompt} relatedPrompts={relatedPrompts} />
+</BaseLayout>

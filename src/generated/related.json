@@ -1,0 +1,110 @@
+{
+  "bmw-m3-underground-parking": [
+    "mercedes-amg-downtown-chase",
+    "nissan-gtr-rainy-tokyo-highway",
+    "porsche-911-midnight-mountain",
+    "toyota-supra-neon-tunnel-drift"
+  ],
+  "cyberpunk-rooftop-city-skyline": [
+    "neon-noir-alley-rainy-tokyo",
+    "foggy-city-neon-reflections",
+    "lone-figure-underground-subway",
+    "night-diner-cinematic-mood"
+  ],
+  "foggy-city-neon-reflections": [
+    "neon-noir-alley-rainy-tokyo",
+    "cyberpunk-rooftop-city-skyline",
+    "lone-figure-underground-subway",
+    "night-diner-cinematic-mood"
+  ],
+  "lone-figure-underground-subway": [
+    "cyberpunk-rooftop-city-skyline",
+    "foggy-city-neon-reflections",
+    "neon-noir-alley-rainy-tokyo",
+    "night-diner-cinematic-mood"
+  ],
+  "luxury-car-hero-shot": [
+    "porsche-911-midnight-mountain",
+    "toyota-supra-neon-tunnel-drift",
+    "bmw-m3-underground-parking",
+    "mercedes-amg-downtown-chase"
+  ],
+  "luxury-watch-floating-product": [
+    "minimal-smartphone-hero-product",
+    "premium-perfume-cinematic-splash",
+    "mechanical-keyboard-dramatic",
+    "watch-product-shot"
+  ],
+  "mechanical-keyboard-dramatic": [
+    "minimal-smartphone-hero-product",
+    "luxury-watch-floating-product",
+    "premium-perfume-cinematic-splash",
+    "watch-product-shot"
+  ],
+  "mercedes-amg-downtown-chase": [
+    "bmw-m3-underground-parking",
+    "nissan-gtr-rainy-tokyo-highway",
+    "porsche-911-midnight-mountain",
+    "toyota-supra-neon-tunnel-drift"
+  ],
+  "minimal-smartphone-hero-product": [
+    "luxury-watch-floating-product",
+    "mechanical-keyboard-dramatic",
+    "premium-perfume-cinematic-splash",
+    "watch-product-shot"
+  ],
+  "neon-noir-alley-rainy-tokyo": [
+    "cyberpunk-rooftop-city-skyline",
+    "foggy-city-neon-reflections",
+    "lone-figure-underground-subway",
+    "night-diner-cinematic-mood"
+  ],
+  "neon-noir-cityscape": [
+    "cyberpunk-rooftop-city-skyline",
+    "lone-figure-underground-subway",
+    "neon-noir-alley-rainy-tokyo",
+    "foggy-city-neon-reflections"
+  ],
+  "night-diner-cinematic-mood": [
+    "cyberpunk-rooftop-city-skyline",
+    "foggy-city-neon-reflections",
+    "lone-figure-underground-subway",
+    "neon-noir-alley-rainy-tokyo"
+  ],
+  "nissan-gtr-rainy-tokyo-highway": [
+    "bmw-m3-underground-parking",
+    "mercedes-amg-downtown-chase",
+    "porsche-911-midnight-mountain",
+    "toyota-supra-neon-tunnel-drift"
+  ],
+  "porsche-911-midnight-mountain": [
+    "bmw-m3-underground-parking",
+    "mercedes-amg-downtown-chase",
+    "nissan-gtr-rainy-tokyo-highway",
+    "toyota-supra-neon-tunnel-drift"
+  ],
+  "premium-perfume-cinematic-splash": [
+    "luxury-watch-floating-product",
+    "mechanical-keyboard-dramatic",
+    "minimal-smartphone-hero-product",
+    "watch-product-shot"
+  ],
+  "toyota-supra-neon-tunnel-drift": [
+    "bmw-m3-underground-parking",
+    "mercedes-amg-downtown-chase",
+    "nissan-gtr-rainy-tokyo-highway",
+    "porsche-911-midnight-mountain"
+  ],
+  "volkswagen-golf-gti-night-city": [
+    "bmw-m3-underground-parking",
+    "mercedes-amg-downtown-chase",
+    "nissan-gtr-rainy-tokyo-highway",
+    "porsche-911-midnight-mountain"
+  ],
+  "watch-product-shot": [
+    "luxury-watch-floating-product",
+    "minimal-smartphone-hero-product",
+    "premium-perfume-cinematic-splash",
+    "mechanical-keyboard-dramatic"
+  ]
+}

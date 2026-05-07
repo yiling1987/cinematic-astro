@@ -1,0 +1,201 @@
+---
+import type { PromptEntry, RelatedPrompt } from '../types';
+import { formatDate, getCategoryColor } from '../utils';
+import AdSlot from './AdSlot.astro';
+
+interface Props {
+  prompt: PromptEntry;
+  relatedPrompts: RelatedPrompt[];
+}
+
+const { prompt, relatedPrompts } = Astro.props;
+const { data } = prompt;
+
+const parameterLabels: Record<string, string> = {
+  aspectRatio: 'Aspect Ratio',
+  stylize: 'Stylize',
+  chaos: 'Chaos',
+  quality: 'Quality',
+  seed: 'Seed',
+};
+---
+
+<article class="animate-fade-in">
+  <!-- Hero Image -->
+  <div class="relative w-full aspect-[21/9] mb-8">
+    <img
+      src={data.coverImage}
+      alt={data.title}
+      class="object-cover w-full h-full"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-gradient-overlay" />
+  </div>
+
+  <div class="container-custom">
+    <div class="max-w-4xl mx-auto">
+      <!-- Header -->
+      <header class="mb-8">
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class:list={[
+            'px-2.5 py-0.5 text-xs font-medium rounded-full',
+            getCategoryColor(data.category)
+          ]}>
+            {data.category}
+          </span>
+          {data.tags.map((tag) => (
+            <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-border text-text-secondary">
+              #{tag}
+            </span>
+          ))}
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
+          {data.title}
+        </h1>
+        <div class="flex flex-wrap items-center gap-4 text-sm text-text-secondary">
+          <span>{data.model}</span>
+          <span>•</span>
+          <span>{formatDate(data.date)}</span>
+        </div>
+      </header>
+
+      <!-- Share Buttons -->
+      <div class="flex items-center gap-2 mb-8 pb-8 border-b border-border">
+        <span class="text-sm text-text-muted mr-2">Share:</span>
+        <a
+          href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(data.title)}&url=${encodeURIComponent(Astro.url.href)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-1.5 text-xs font-medium border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
+        >
+          Twitter
+        </a>
+        <a
+          href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(Astro.url.href)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-1.5 text-xs font-medium border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
+        >
+          LinkedIn
+        </a>
+      </div>
+
+      <!-- Prompt -->
+      <section class="mb-8">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-semibold text-text-primary">Prompt</h2>
+          <button
+            onclick={`navigator.clipboard.writeText(${JSON.stringify(data.prompt)})`}
+            class="px-3 py-1.5 text-xs font-medium border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
+          >
+            Copy
+          </button>
+        </div>
+        <div class="prompt-block text-sm leading-relaxed">
+          {data.prompt}
+        </div>
+      </section>
+
+      <!-- Negative Prompt -->
+      <section class="mb-8">
+        <button
+          id="negative-prompt-toggle"
+          class="flex items-center justify-between w-full text-left mb-4 group"
+        >
+          <h2 class="text-xl font-semibold text-text-primary">
+            Negative Prompt
+          </h2>
+          <svg class="h-5 w-5 text-text-muted group-hover:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="negative-prompt-content" class="hidden animate-fade-in">
+          <div class="flex items-center justify-end mb-4">
+            <button
+              onclick={`navigator.clipboard.writeText(${JSON.stringify(data.negativePrompt)})`}
+              class="px-3 py-1.5 text-xs font-medium border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
+            >
+              Copy
+            </button>
+          </div>
+          <div class="prompt-block text-sm leading-relaxed border-red-900/30">
+            {data.negativePrompt}
+          </div>
+        </div>
+      </section>
+
+      <!-- Parameters -->
+      {data.parameters && Object.keys(data.parameters).length > 0 && (
+        <section class="mb-8">
+          <h2 class="text-xl font-semibold text-text-primary mb-4">Parameters</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 bg-background-secondary border border-border rounded-xl">
+            {Object.entries(data.parameters).map(([key, value]) => (
+              <div>
+                <p class="text-xs text-text-muted uppercase tracking-wider mb-1">
+                  {parameterLabels[key] || key}
+                </p>
+                <p class="text-sm font-mono text-text-primary">
+                  {String(value)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Ad Placement -->
+      <section class="my-12">
+        <AdSlot size="leaderboard" />
+      </section>
+    </div>
+  </div>
+
+  <!-- Related Prompts -->
+  {relatedPrompts.length > 0 && (
+    <section class="py-16 border-t border-border">
+      <div class="container-custom">
+        <h2 class="text-2xl font-bold text-text-primary mb-8">
+          Related Prompts
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {relatedPrompts.map((related) => (
+            <a
+              href={`/prompts/${related.slug}`}
+              class="group block overflow-hidden rounded-xl bg-background-secondary border border-border transition-all duration-300 hover:border-accent/50 hover:-translate-y-1"
+            >
+              <div class="aspect-[4/3] relative">
+                <img
+                  src={related.coverImage}
+                  alt={related.title}
+                  class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div class="absolute inset-0 bg-gradient-overlay" />
+              </div>
+              <div class="p-4">
+                <span class:list={[
+                  'px-2 py-0.5 text-xs font-medium rounded-full',
+                  getCategoryColor(related.category)
+                ]}>
+                  {related.category}
+                </span>
+                <h3 class="mt-2 font-semibold text-text-primary group-hover:text-accent transition-colors">
+                  {related.title}
+                </h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</article>
+
+<script>
+  const toggle = document.getElementById('negative-prompt-toggle');
+  const content = document.getElementById('negative-prompt-content');
+
+  toggle?.addEventListener('click', () => {
+    content?.classList.toggle('hidden');
+  });
+</script>
